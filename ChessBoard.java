@@ -93,6 +93,91 @@ public static boolean isPathClear(Square from, Square to, ChessPiece[][] b){
     }
     return true;
 }
+
+public boolean isInCheck(String color){
+    Square king=null;
+    for(int r=0; r<8; r++){
+        for(int c=0; c<8; c++){
+            ChessPiece p= board[r][c];
+            if(p != null && p.getName().equals("King") && p.getColor().equals(color)){
+                king = new Square(r, c);
+            }
+        }
+    }
+    if (king ==null){
+        return false;
+    }
+    for(int r=0; r<8; r++){
+        for(int c=0;c<8;c++){
+            ChessPiece p= board[r][c];
+            if(p != null && !p.getColor().equals(color)){
+                Square from = new Square(r, c);
+                if (p.canMove(from, king, board)){
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+public boolean isLegal(Square from, Square to, String color){
+    ChessPiece p= board[from.getRow()][from.getCol()];
+    ChessPiece target = board[to.getRow()][to.getCol()];
+    if(p==null || !p.getColor().equals(color)){
+        return false;
+    }
+    if(!p.canMove(from, to, board)){
+        return false;
+    }
+    board[to.getRow()][to.getCol()] = p;
+    board[from.getRow()][from.getCol()] = null;
+    boolean safe = !isInCheck(color);
+    board[from.getRow()][from.getCol()] = p;
+    board[to.getRow()][to.getCol()]=target;
+    return safe;
+}
+
+public boolean hasLegalMove(String color){
+    for(int r1=0; r1<8; r1++){
+        for(int c1=0; c1<8; c1++){
+            for(int r2=0; r2<8; r2++){
+                for(int c2=0; c2<8; c2++){
+                    Square from = new Square(r2, c2);
+                    Square to = new Square(r2, c2);
+                    if(isLegal(from, to, color)){
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
+public boolean move(String text, String color){
+    if(text.length() != 4){
+        return false;
+    }
+    Square from = Square.fromText(text.substring(0,2));
+    Square to= Square.fromText(text.substring(2,4));
+    if(from == null || to == null){
+        return false;
+    }
+    if(!isLegal(from, to, color)){
+        return false;
+    }
+    ChessPiece p= board[from.getRow()][from.getCol()];
+    if(p.getName().equals("Pawn") && (to.getRow() == 0 || to.getRow() == 7)){
+        p = new Queen(color);
+    }
+    p.setHasMoved(true);
+    board[to.getRow()][to.getCol()]=p;
+    board[from.getRow()][from.getCol()]=null;
+    history.add(text);
+    return true;
+}
+
 public ArrayList<String> getHistory(){
     return history;
     }
