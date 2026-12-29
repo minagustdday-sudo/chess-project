@@ -19,6 +19,8 @@ public class Main{
                 menu.freePlay();
             }else if(choice.equals("2")){
                 menu.stepThrough();
+            }else if(choice.equals("3")){
+                menu.quiz();
             }else if(choice.equals("4")){
                 System.out.println("Endgame drills coming soon");
             }else if(choice.equals("5")){

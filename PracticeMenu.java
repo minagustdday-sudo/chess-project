@@ -90,7 +90,48 @@ public void stepThrough(){
 
 }
 
-
+public void quiz(){
+    OpeningLine o= pickOpening();
+    if(o ==null){
+        return;
+    }
+    String turn = "white";
+    int rightCount = 0;
+    int wrongCount = 0;
+    String[] moves = o.getMoves();
+    String[] hints = o.getHints();
+    for(int i = 0; i < moves.length; i++){
+        String answer = moves[i];
+        if(turn.equals(o.getSide())){
+            board.draw();
+            String guess = ask("Your move (hint, quit): ");
+            if(guess.equals("hint")){
+                System.out.println(hints[i]);
+                guess = ask("Your move: ");
+            }
+            if(guess.equals("quit")){
+                return;
+            }
+            if(guess.equals(answer)){
+                System.out.println("Correct!");
+                rightCount++;
+            }else{
+                System.out.println("Book move is: "+ answer);
+                wrongCount++;
+            }
+        }else {
+            System.out.println("Opponent plays " + answer);
+        }
+        board.move(answer, turn);
+        turn = other(turn);
+    }
+    board.draw();
+    int total = rightCount + wrongCount;
+    if(total>0){
+        double pct = 100.0 * rightCount / total;
+        System.out.printf("Line complete. Score: %d%d (%.1f%%)%n", rightCount, total, pct);
+    }
+}
 
 
 
