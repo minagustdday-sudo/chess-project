@@ -4,6 +4,7 @@ public class Main{
     public static void main(String[] args){
         Scanner in= new Scanner(System.in);
         boolean running=true;
+        PracticeMenu menu = new PracticeMenu(in);
         while(running){
             System.out.println("\nPawnPath");
             System.out.println("1. Free Play");
@@ -15,7 +16,7 @@ public class Main{
             System.out.println("Choice: ");
             String choice = in.nextLine().trim();
             if(choice.equals("1")){
-                System.out.println("Free play coming soon");
+                menu.freePlay();
             }else if(choice.equals("2")){
                 System.out.println("Opening Step-through coming soon");
             }else if(choice.equals("4")){
