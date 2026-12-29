@@ -18,7 +18,7 @@ public class Main{
             if(choice.equals("1")){
                 menu.freePlay();
             }else if(choice.equals("2")){
-                System.out.println("Opening Step-through coming soon");
+                menu.stepThrough();
             }else if(choice.equals("4")){
                 System.out.println("Endgame drills coming soon");
             }else if(choice.equals("5")){

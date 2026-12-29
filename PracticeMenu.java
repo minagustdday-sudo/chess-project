@@ -2,6 +2,7 @@ import java.util.Scanner;
 public class PracticeMenu {
  private Scanner in;
  private ChessBoard board;
+ private OpeningBook book = new OpeningBook();
  
  public PracticeMenu(Scanner in){
     this.in=in;
@@ -43,4 +44,54 @@ public void freePlay(){
             }
         }
     }
+
+private int pick(int count){
+    String text = ask("Number (0 to go back): ");
+    for(int i=1; i<=count; i++){
+        if(text.equals("" +i)){
+        return  i - 1;
+        }
+    }
+    return -1;
+}
+
+private OpeningLine pickOpening(){
+    for(int i=0; i<book.size(); i++){
+        OpeningLine o= book.get(i);
+        System.out.println((i+1) + ". " + o.getTitle() + " ("+ o.getSide() + ", " + o.getDifficulty() + ")");
+    }
+    int choice = pick(book.size());
+    if(choice<0){
+        return null;
+    }
+    System.out.println(book.get(choice).getDescription());
+    board.reset();
+    return book.get(choice);
+}
+
+public void stepThrough(){
+    OpeningLine o = pickOpening();
+    if (o == null){
+        return;
+    }
+    String turn= "white";
+    board.draw();
+    String[] moves= o.getMoves();
+    String[] hints = o.getHints();
+    for(int i=0; i< moves.length; i++){
+        if(ask("Enter for next move, q to quit: ").equals("q")){
+            return;
+        }
+        board.move(moves[i], turn);
+        board.draw();
+        System.out.println(turn + " played " + moves[i] + ": " + hints[i]);
+        turn = other(turn);
+    }
+
+}
+
+
+
+
+
 }
