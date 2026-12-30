@@ -68,7 +68,7 @@ public void draw(){
         System.out.println();
         System.out.println(line);
     }
-    System.out.println(" a b c d e f g h");
+    System.out.println("   a   b   c   d   e   f    g    h");
 }
 
 public static boolean isPathClear(Square from, Square to, ChessPiece[][] b){

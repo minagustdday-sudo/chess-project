@@ -12,7 +12,7 @@ public OpeningLine(String title, String side, String difficulty, String descript
     this.difficulty=difficulty;
     this.description=description;
     this.moves=moves.split(" ");
-    this.hints= hints.split(";");
+    this.hints= hints.split("\\.");
 }
 
 public String getTitle(){
