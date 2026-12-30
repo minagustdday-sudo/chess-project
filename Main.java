@@ -4,7 +4,13 @@ public class Main{
     public static void main(String[] args){
         Scanner in= new Scanner(System.in);
         boolean running=true;
-        PracticeMenu menu = new PracticeMenu(in);
+        PlayerStats stats= new PlayerStats();
+        if(!stats.load()){
+            System.out.println("Your name: ");
+            stats.setPlayerName(in.nextLine().trim());
+            stats.save();
+        }
+        PracticeMenu menu= new PracticeMenu(in, stats);
         while(running){
             System.out.println("\nPawnPath");
             System.out.println("1. Free Play");
@@ -24,13 +30,14 @@ public class Main{
             }else if(choice.equals("4")){
                 menu.endgames();
             }else if(choice.equals("5")){
-                System.out.println("Stats coming soon");
+                menu.showStats();
             }else if(choice.equals("0")){
                 running=false;
             }else{
                 System.out.println("REMEMBER: Pick 0 to 5. DOUBLE CHECK YOUR DIGITS.");
             }
         }
+        stats.save();
         in.close();
     }
 }

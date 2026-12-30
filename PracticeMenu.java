@@ -4,10 +4,12 @@ public class PracticeMenu {
  private ChessBoard board;
  private OpeningBook book = new OpeningBook();
  private EndgameBank bank = new EndgameBank();
+ private PlayerStats stats;
  
- public PracticeMenu(Scanner in){
+ public PracticeMenu(Scanner in, PlayerStats stats){
     this.in=in;
     this.board= new ChessBoard();
+    this.stats=stats;
  }
 
 private String ask(String prompt){
@@ -36,7 +38,9 @@ public void freePlay(){
             return;
         }
         String text = ask(turn + " move (e2e4, history, quit): ");
-        if(text.equals("history")){
+        if(text.equals("quit")){
+            return;
+        }else if(text.equals("history")){
             System.out.println(board.getHistory());
         }else if(board.move(text, turn)){
             turn = other(turn);
@@ -115,9 +119,11 @@ public void quiz(){
             }
             if(guess.equals(answer)){
                 System.out.println("Correct!");
+                stats.recordQuiz(true);
                 rightCount++;
             }else{
                 System.out.println("Book move is: "+ answer);
+                stats.recordQuiz(false);
                 wrongCount++;
             }
         }else {
@@ -130,7 +136,7 @@ public void quiz(){
     int total = rightCount + wrongCount;
     if(total>0){
         double pct = 100.0 * rightCount / total;
-        System.out.printf("Line complete. Score: %d%d (%.1f%%)%n", rightCount, total, pct);
+        System.out.printf("Line complete. Score: %d/%d (%.1f%%)%n", rightCount, total, pct);
     }
 }
 
@@ -142,7 +148,7 @@ int choice = pick(bank.size());
 if(choice<0){
     return;
 }
-EndgameBank p = bank.get(choice);
+EndgamePuzzle p = bank.get(choice);
 board.clear();
 String[] pieces = p.getPieces();
 for(int i=0;i<pieces.length; i++){
@@ -170,7 +176,9 @@ board.draw();
 System.out.println("Solved!!! :D");
 
 }
-
+public void showStats(){
+    stats.print();
+}
 
 
 

@@ -57,13 +57,13 @@ public void draw(){
     String line= " +---+---+---+---+---+---+---+---+";
     System.out.println(line);
     for(int i=0; i<8; i++){
-        System.out.println((8-i)+ " |");
+        System.out.print((8-i)+ " |");
         for(int j=0; j<8; j++){
             char letter=' ';
             if(board[i][j] != null){
                 letter = board[i][j].getLetter();
             }
-            System.out.println(" "+letter+ " |");
+            System.out.print(" "+letter+ " |");
         }
         System.out.println();
         System.out.println(line);
