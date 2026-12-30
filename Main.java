@@ -22,7 +22,7 @@ public class Main{
             }else if(choice.equals("3")){
                 menu.quiz();
             }else if(choice.equals("4")){
-                System.out.println("Endgame drills coming soon");
+                menu.endgames();
             }else if(choice.equals("5")){
                 System.out.println("Stats coming soon");
             }else if(choice.equals("0")){

@@ -3,6 +3,7 @@ public class PracticeMenu {
  private Scanner in;
  private ChessBoard board;
  private OpeningBook book = new OpeningBook();
+ private EndgameBank bank = new EndgameBank();
  
  public PracticeMenu(Scanner in){
     this.in=in;
@@ -132,6 +133,47 @@ public void quiz(){
         System.out.printf("Line complete. Score: %d%d (%.1f%%)%n", rightCount, total, pct);
     }
 }
+
+public void endgames(){
+for(int i=0; i<bank.size(); i++){
+    System.out.println((i+1)+". " + bank.get(i).getTitle());
+}
+int choice = pick(bank.size());
+if(choice<0){
+    return;
+}
+EndgameBank p = bank.get(choice);
+board.clear();
+String[] pieces = p.getPieces();
+for(int i=0;i<pieces.length; i++){
+    board.place(pieces[i]);
+}
+System.out.println(p.getPrompt() + " You are white");
+String[] moves = p.getMoves();
+for(int i=0; i< moves.length; i+=2){
+    board.draw();
+    String guess = ask("Your move (quit): ");
+    if(guess.equals("quit")){
+        return;
+    }
+    if(!guess.equals(moves[i])){
+        System.out.println("Not the winning idea. try the drill again");
+        return;
+    }
+    board.move(guess, "white");
+    if(i +1 < moves.length){
+        board.move(moves[i+1], "black");
+        System.out.println("Black plays: "+ moves[i+1]);
+    }
+}
+board.draw();
+System.out.println("Solved!!! :D");
+
+}
+
+
+
+
 
 
 
