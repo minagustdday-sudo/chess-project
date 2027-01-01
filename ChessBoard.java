@@ -42,12 +42,12 @@ private ChessPiece create(String color, char letter){
 }
 
 public void place(String text){
-    String[] parts = text.split(" ");
-    String color = parts[0];
+    String[] parts = text.trim().split("\\s+");
+    String color = parts[0].toLowerCase();
     String pieceName = parts[1];
     Square s= Square.fromText(parts[2]);
-    char letter = pieceName.charAt(0);
-    if(pieceName.equals("Knight")){
+    char letter = Character.toUpperCase(pieceName.charAt(0));
+    if(pieceName.equalsIgnoreCase("Knight")){
         letter = 'N';
     }
     board[s.getRow()][s.getCol()]= create(color, letter);
@@ -80,6 +80,8 @@ public static boolean isPathClear(Square from, Square to, ChessPiece[][] b){
     }
     int dc= 0;
     if(to.getCol()>from.getCol()){
+        dc=1;
+    }else if(to.getCol() < from.getCol()){
         dc=-1;
     }
     int r = from.getRow() + dr;
@@ -143,7 +145,7 @@ public boolean hasLegalMove(String color){
         for(int c1=0; c1<8; c1++){
             for(int r2=0; r2<8; r2++){
                 for(int c2=0; c2<8; c2++){
-                    Square from = new Square(r2, c2);
+                    Square from = new Square(r1, c1);
                     Square to = new Square(r2, c2);
                     if(isLegal(from, to, color)){
                         return true;

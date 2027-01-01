@@ -36,6 +36,8 @@ public void freePlay(){
                 System.out.println("Stalemate. Draw");
             }
             return;
+        }else if(board.isInCheck(turn)){
+            System.out.println("Check! " + turn+ " is in check (o.o)");
         }
         String text = ask(turn + " move (e2e4, history, quit): ");
         if(text.equals("quit")){
@@ -174,7 +176,7 @@ for(int i=0; i< moves.length; i+=2){
 }
 board.draw();
 System.out.println("Solved!!! :D");
-
+stats.recordPuzzle();
 }
 public void showStats(){
     stats.print();
